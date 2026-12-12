@@ -132,7 +132,7 @@ while [ $# -gt 0 ]; do
     esac
 done
 
-GIT_URL="${GIT_URL:-https://github.com/rincoin-community/rincoin-core.git}"
+GIT_URL="${GIT_URL:-https://github.com/Rin-coin/rincoin.git}"
 
 # Resolve the target set. --only is explicit and wins outright; otherwise start
 # from everything and subtract the --no-* groups.
