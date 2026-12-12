@@ -707,17 +707,27 @@ sha256sum rincoin-1.0.1-x86_64-linux-gnu.tar.gz
 # Compare with published SHA256SUMS.txt
 ```
 
-### GPG Signing
+### Signing and publishing a release
 
-For official releases, consider signing the binaries:
+Pushing a `v*` tag runs `.github/workflows/release-build.yml`, which builds all targets and
+attaches the archives, `SHA256SUMS.txt` and `README.txt` to a **draft** release for that tag.
+The workflow never signs anything and holds no signing key. A maintainer then:
 
-```bash
-# Sign the checksums file
-gpg --detach-sign --armor SHA256SUMS.txt
+1. Downloads `SHA256SUMS.txt` from the draft and checks it against the archives, or against a
+   local build of the same tag.
+2. Signs it offline with their own key and uploads the signature to the draft:
 
-# Verify signature
-gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt
-```
+   ```bash
+   gpg --detach-sign --armor SHA256SUMS.txt
+   gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt
+   gh release upload <tag> SHA256SUMS.txt.asc
+   ```
+
+3. Publishes the draft: `gh release edit <tag> --draft=false` (or *Publish release* on GitHub).
+   A stable release becomes the latest release; a tag with a suffix after a dash stays a
+   pre-release.
+
+The signing key must be listed in [SECURITY.md](../SECURITY.md#verifying-a-release).
 
 ## Additional Resources
 

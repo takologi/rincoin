@@ -344,13 +344,14 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.vars.outputs.tag }}
-          # A tag with a pre-release suffix after a dash (v1.2.0-beta.1) becomes a draft
-          # pre-release that never replaces the latest stable release; a maintainer checks the
-          # archives and publishes it. Other tags, release candidates (v1.2.0rc1) included, are
-          # normal releases, and a release published by hand before the build keeps its state.
+          # Every tag ends as a draft release. A maintainer checks the archives, signs
+          # SHA256SUMS.txt offline, uploads SHA256SUMS.txt.asc and then publishes the release,
+          # so nothing is public before it is signed (see doc/build-rincoin-release.md).
+          # A tag with a suffix after a dash (v1.2.0-beta.1) is a pre-release and never
+          # becomes the latest release. A release published by hand before the build stays
+          # published; the build only adds its files.
           prerelease: ${{ contains(steps.vars.outputs.tag, '-') }}
-          draft: ${{ contains(steps.vars.outputs.tag, '-') }}
-          make_latest: ${{ contains(steps.vars.outputs.tag, '-') && 'false' || 'true' }}
+          draft: true
           files: |
             release/*/tarballs/*
             release/*/README.txt
