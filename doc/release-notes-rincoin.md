@@ -67,6 +67,10 @@ Changes since `v1.2.0`:
   (`v1.2.1.0-<commit>`). A local build from a linked git worktree now reports its
   commit as well.
 
+- **Checkpoints.** Mainnet checkpoints now run to block `854,227`, 46 entries further
+  than in 1.2.0, generated with `contrib/devtools/generate_checkpoints.py`. They include
+  block `840,000` and block `840,010`, where the chains split.
+
 - Tests: `feature_s6b_foreign_upgrade.py` and the regtest-only debug option
   `-disables6b`, which makes a node apply the rules from before the transition at
   every height and write its block index as 1.1.0 does, to emulate older software in
